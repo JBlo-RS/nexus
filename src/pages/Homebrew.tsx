@@ -59,7 +59,7 @@ export function HomebrewPage() {
   }, [homebrew, q, category, kind])
 
   return (
-    <div className="mx-auto max-w-[1400px] px-4 pt-10 sm:px-6 sm:pt-12">
+    <div className="mx-auto max-w-[112rem]">
       <header className="flex flex-col gap-5 md:flex-row md:items-end md:justify-between">
         <div>
           <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-violet-200">
@@ -135,7 +135,7 @@ export function HomebrewPage() {
           </button>
         </div>
       ) : (
-        <div className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+        <div className="mt-4 grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
           {filtered.map((app, i) => (
             <HomebrewCard key={app.id} app={app} autoFocus={i === 0} />
           ))}
@@ -149,7 +149,7 @@ export function HomebrewPage() {
             title="Coming soon"
             description="Homebrew listed upstream as not yet released."
           />
-          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
             {homebrew.comingSoon.map((app) => (
               <HomebrewCard key={`soon-${app.id}`} app={app} comingSoon />
             ))}

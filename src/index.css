@@ -77,15 +77,14 @@
     outline-offset: 3px;
   }
 
-  @media (min-width: 1600px) {
-    html {
-      font-size: 17px;
-    }
+  /* 10-foot sizing: 24px root at 1920×1080, 16px on small desktop windows. */
+  html {
+    font-size: clamp(16px, 1.25vw, 26px);
   }
 
-  @media (min-width: 1900px) {
+  @media (max-aspect-ratio: 4/3) {
     html {
-      font-size: 18px;
+      font-size: clamp(16px, 2.2vh, 26px);
     }
   }
 }
@@ -100,14 +99,20 @@
     0 0 0 3px #c8fbe8,
     0 0 0 8px rgba(94, 224, 172, 0.22),
     0 24px 60px -16px rgba(0, 0, 0, 0.9) !important;
-  transition: box-shadow 120ms ease, border-color 120ms ease;
+  transform: scale(1.04);
+  transition: transform 130ms ease !important;
+}
+
+input.nav-focused {
+  transform: none;
 }
 
 @layer components {
+  /* Near-opaque instead of backdrop-filter: blur() repaints the whole screen
+     underneath on every scroll frame, which WebKit on the console can't keep up with. */
   .glass {
-    background: rgba(16, 19, 30, 0.66);
-    border: 1px solid rgba(255, 255, 255, 0.07);
-    backdrop-filter: blur(18px);
+    background: rgba(10, 12, 20, 0.86);
+    border: 1px solid rgba(255, 255, 255, 0.09);
   }
 
   .text-gradient {

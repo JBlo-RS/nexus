@@ -75,14 +75,15 @@ export function GamePage() {
             src={game.hero ?? game.cover}
             alt=""
             eager
+            width={1600}
             className="h-full w-full"
-            imgClassName="object-cover object-center opacity-40 blur-[2px] scale-105"
+            imgClassName="object-cover object-center opacity-45"
           />
           <div className="absolute inset-0 bg-gradient-to-b from-ink-950/60 via-ink-950/80 to-ink-950" />
           <div className="absolute inset-0 bg-gradient-to-r from-ink-950/90 via-ink-950/40 to-ink-950/80" />
         </div>
 
-        <div className="relative mx-auto max-w-[1400px] px-4 pb-10 pt-6 sm:px-6 sm:pb-14">
+        <div className="relative mx-auto max-w-[112rem] px-1 pb-10 pt-2 xl:pb-14">
           <nav className="flex items-center gap-1.5 text-xs text-slate-400">
             <Link to="/games" className="inline-flex items-center gap-1.5 hover:text-white">
               <ArrowLeft className="size-3.5" />
@@ -108,6 +109,7 @@ export function GamePage() {
               src={game.cover}
               alt={game.title}
               eager
+              width={420}
               tint={game.tint}
               className="hidden w-[190px] shrink-0 rounded-2xl border border-white/10 shadow-2xl sm:block sm:w-[220px]"
               imgClassName="aspect-[3/4] object-cover"
@@ -162,7 +164,7 @@ export function GamePage() {
         </div>
       </section>
 
-      <div className="mx-auto max-w-[1400px] px-4 py-10 sm:px-6">
+      <div className="mx-auto max-w-[112rem] px-1 py-9">
         <div className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_380px]">
           {/* Availability */}
           <div className="min-w-0 space-y-8">
@@ -329,6 +331,7 @@ export function GamePage() {
                         src={item.cover}
                         alt={item.title}
                         tint={item.tint}
+                        width={300}
                         className="aspect-[3/4]"
                         imgClassName="transition duration-500 group-hover:scale-105"
                       />

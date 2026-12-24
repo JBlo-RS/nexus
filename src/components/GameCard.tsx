@@ -34,11 +34,9 @@ export function SourceDots({ game, className }: { game: Game; className?: string
 
 export function GameCard({
   game,
-  eager,
   autoFocus,
 }: {
   game: Game
-  eager?: boolean
   autoFocus?: boolean
 }) {
   const size = gameSizeLabel(game)
@@ -55,21 +53,21 @@ export function GameCard({
           src={game.cover}
           alt={game.title}
           tint={game.tint}
-          eager={eager}
+          width={400}
           className="h-full w-full"
           imgClassName="transition duration-500 group-hover:scale-[1.05]"
         />
         <div className="absolute inset-0 bg-gradient-to-t from-ink-950 via-ink-950/10 to-transparent opacity-80" />
         <div className="absolute left-2.5 top-2.5 flex items-center gap-1.5">
-          <PlatformBadge platform={game.platform} className="backdrop-blur-md" />
+          <PlatformBadge platform={game.platform} className="bg-black/60" />
           {game.vr && (
-            <span className="rounded-md border border-violet-300/30 bg-violet-300/15 px-1.5 py-0.5 text-[10px] font-semibold tracking-wide text-violet-200 backdrop-blur-md">
+            <span className="rounded-md border border-violet-300/30 bg-black/60 px-1.5 py-0.5 text-[10px] font-semibold tracking-wide text-violet-200">
               VR
             </span>
           )}
         </div>
         {game.metacritic != null && (
-          <div className="absolute right-2.5 top-2.5 flex items-center gap-1 rounded-lg border border-white/10 bg-black/60 px-1.5 py-1 text-[11px] font-semibold text-white backdrop-blur-md">
+          <div className="absolute right-2.5 top-2.5 flex items-center gap-1 rounded-lg border border-white/10 bg-black/60 px-1.5 py-1 text-[11px] font-semibold text-white">
             <Star className="size-3 fill-gold-300 text-gold-300" />
             {game.metacritic}
           </div>

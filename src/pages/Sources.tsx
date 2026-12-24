@@ -16,7 +16,7 @@ export function SourcesPage() {
   }
 
   return (
-    <div className="mx-auto max-w-5xl px-4 pt-10 sm:px-6 sm:pt-12">
+    <div className="mx-auto max-w-6xl px-1 pt-2">
       <header>
         <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-slate-500">
           About

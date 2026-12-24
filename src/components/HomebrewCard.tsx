@@ -43,6 +43,7 @@ export function HomebrewCard({
         <SmartImage
           src={app.icon}
           alt={app.name}
+          width={160}
           className="size-14 shrink-0 rounded-xl border border-white/[0.06]"
           imgClassName="object-cover"
         />

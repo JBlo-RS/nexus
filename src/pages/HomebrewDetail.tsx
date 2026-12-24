@@ -29,7 +29,7 @@ export function HomebrewDetailPage() {
   const comingSoon = homebrew.comingSoon.some((a) => a.id === app.id)
 
   return (
-    <div className="mx-auto max-w-5xl px-4 pt-8 sm:px-6">
+    <div className="mx-auto max-w-6xl px-1 pt-2">
       <nav className="flex items-center gap-1.5 text-xs text-slate-400">
         <Link to="/homebrew" className="inline-flex items-center gap-1.5 hover:text-white">
           <ArrowLeft className="size-3.5" />
@@ -46,6 +46,7 @@ export function HomebrewDetailPage() {
             src={app.icon}
             alt={app.name}
             eager
+            width={200}
             className="size-24 shrink-0 rounded-2xl border border-white/10 shadow-xl sm:size-28"
           />
           <div className="min-w-0 flex-1">

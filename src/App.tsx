@@ -14,7 +14,9 @@ import { NotFoundPage } from './pages/NotFound'
 function ScrollToTop() {
   const { pathname } = useLocation()
   useEffect(() => {
-    window.scrollTo({ top: 0 })
+    const scroller = document.getElementById('app-scroll')
+    if (scroller) scroller.scrollTop = 0
+    else window.scrollTo({ top: 0 })
   }, [pathname])
   return null
 }

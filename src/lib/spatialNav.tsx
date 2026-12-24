@@ -87,15 +87,22 @@ function routeKey(): string {
   return locationKey
 }
 
+function appScroller(): HTMLElement | null {
+  return document.getElementById('app-scroll')
+}
+
 function reveal(el: HTMLElement) {
   el.scrollIntoView({ block: 'nearest', inline: 'nearest' })
+  const scroller = appScroller()
+  if (!scroller || !scroller.contains(el)) return
+  const sr = scroller.getBoundingClientRect()
   const rect = el.getBoundingClientRect()
-  const headerSafe = 84
-  const footerSafe = window.innerHeight - 92
-  if (rect.top < headerSafe) {
-    window.scrollBy(0, rect.top - headerSafe - 12)
-  } else if (rect.bottom > footerSafe) {
-    window.scrollBy(0, rect.bottom - footerSafe + 12)
+  const topSafe = sr.top + 16
+  const bottomSafe = sr.bottom - 104
+  if (rect.top < topSafe) {
+    scroller.scrollTop += rect.top - topSafe
+  } else if (rect.bottom > bottomSafe) {
+    scroller.scrollTop += rect.bottom - bottomSafe
   }
 }
 
@@ -308,7 +315,9 @@ export function SpatialNav() {
 
       if (e.keyCode === KEY.SQUARE) {
         e.preventDefault()
-        window.scrollTo({ top: 0, behavior: 'smooth' })
+        const scroller = appScroller()
+        if (scroller) scroller.scrollTo({ top: 0, behavior: 'smooth' })
+        else window.scrollTo({ top: 0, behavior: 'smooth' })
         return
       }
 

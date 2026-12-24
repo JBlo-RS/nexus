@@ -118,7 +118,7 @@ export function GamesPage() {
   const hasFilters = Boolean(q || platform !== 'all' || source !== 'all' || genre || minScore)
 
   return (
-    <div className="mx-auto max-w-[1400px] px-4 pt-10 sm:px-6 sm:pt-12">
+    <div className="mx-auto max-w-[112rem]">
       <header className="flex flex-col gap-5 md:flex-row md:items-end md:justify-between">
         <div>
           <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-slate-500">
@@ -344,9 +344,9 @@ export function GamesPage() {
             </div>
           ) : (
             <>
-              <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 md:grid-cols-4 xl:grid-cols-5">
+              <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-5 xl:grid-cols-4">
                 {filtered.slice(0, visible).map((game, i) => (
-                  <GameCard key={game.id} game={game} eager={i < 12} autoFocus={i === 0} />
+                  <GameCard key={game.id} game={game} autoFocus={i === 0} />
                 ))}
               </div>
               {visible < filtered.length && (
