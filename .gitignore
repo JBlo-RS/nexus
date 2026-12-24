@@ -1,0 +1,7 @@
+node_modules
+dist
+.cache
+*.local
+.vite
+*.tsbuildinfo
+ps5/*.elf

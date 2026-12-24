@@ -1,0 +1,37 @@
+{
+  "generatedAt": "2026-12-24T14:41:50.378402Z",
+  "counts": {
+    "games": 4526,
+    "ps5": 1847,
+    "ps4": 2679,
+    "overdrive": 4490,
+    "blackbox": 1593,
+    "both": 1557,
+    "withDirect": 1593,
+    "homebrew": 307,
+    "comingSoon": 8
+  },
+  "sources": {
+    "overdrive": {
+      "name": "Overdrive",
+      "homepage": "https://overdriveps5.dev/",
+      "repo": "https://github.com/MyLuxy/overdrive",
+      "license": "Source-available (ps5-react: GPL-3.0-or-later)",
+      "credit": "Metadata and provider index by MyLuxy"
+    },
+    "blackbox": {
+      "name": "BlackBox",
+      "homepage": "https://d3athly.github.io/",
+      "repo": "https://github.com/D3ATHLY/blackbox",
+      "license": "GPL-3.0-or-later",
+      "credit": "Direct-link catalog by D3ATHLY"
+    },
+    "prospero": {
+      "name": "ProsperoStore",
+      "homepage": "https://prosperostore.net/",
+      "repo": "https://github.com/darkxex/ps5-homebrew-catalog",
+      "license": "GPL-3.0",
+      "credit": "PS5 Homebrew Catalog maintained by darkxex"
+    }
+  }
+}
