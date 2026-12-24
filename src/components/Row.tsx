@@ -13,22 +13,20 @@ export function SectionHeading({
   action?: { to: string; label: string }
 }) {
   return (
-    <div className="mb-4 flex items-end justify-between gap-4">
+    <div className="mb-1 flex items-baseline justify-between gap-4">
       <div>
         {eyebrow && (
           <p className="mb-1 text-[0.64rem] font-semibold uppercase tracking-[0.2em] text-slate-500">
             {eyebrow}
           </p>
         )}
-        <h2 className="font-display text-[1.3rem] font-bold tracking-tight text-white">
-          {title}
-        </h2>
-        {description && <p className="mt-1 text-[0.82rem] text-slate-400">{description}</p>}
+        <h2 className="font-display text-[1.25rem] font-bold tracking-tight text-white">{title}</h2>
+        {description && <p className="mt-0.5 text-[0.8rem] text-slate-400">{description}</p>}
       </div>
       {action && (
         <Link
           to={action.to}
-          className="shrink-0 rounded-xl border border-white/10 bg-white/[0.03] px-4 py-2 text-[0.78rem] font-medium text-slate-300 transition hover:border-white/20 hover:text-white"
+          className="shrink-0 px-2 py-1 text-[0.8rem] font-semibold text-gold-300 transition hover:text-gold-200"
         >
           {action.label} →
         </Link>
@@ -37,10 +35,11 @@ export function SectionHeading({
   )
 }
 
+/** Horizontal shelf: scrolls sideways, with room for the focused tile to scale. */
 export function Row({ children }: { children: ReactNode }) {
   return (
     <div className="relative">
-      <div className="no-scrollbar -mx-3 flex gap-4 overflow-x-auto px-3 pb-4 pt-4">
+      <div className="no-scrollbar -mx-4 flex gap-3.5 overflow-x-auto px-4 pb-5 pt-4">
         {children}
       </div>
     </div>

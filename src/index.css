@@ -2,44 +2,80 @@
 
 @theme {
   --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, sans-serif;
-  --font-display: "Sora", "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Montserrat", "Inter", ui-sans-serif, system-ui, sans-serif;
 
-  --color-ink-950: #05060b;
-  --color-ink-900: #0a0c14;
-  --color-ink-800: #10131e;
-  --color-ink-700: #171b2a;
+  /* ProsperoStore TV palette: deep navy surfaces, warm text, gold accent. */
+  --color-ink-950: #0e0f24;
+  --color-ink-900: #171926;
+  --color-ink-800: #20213a;
+  --color-ink-700: #2a2c48;
 
-  --color-mint-200: #c8fbe8;
-  --color-mint-300: #8ff0c8;
-  --color-mint-400: #5ee0ac;
+  /* Old accent names remapped onto the gold / cyan / violet accents. */
+  --color-mint-100: #fff3d1;
+  --color-mint-200: #ffe6a8;
+  --color-mint-300: #ffd166;
+  --color-mint-400: #ffb703;
 
-  --color-sky-200: #c2e0ff;
-  --color-sky-300: #8fc4ff;
-  --color-sky-400: #5aa5ff;
+  --color-sky-100: #d6f7ff;
+  --color-sky-200: #a8ecff;
+  --color-sky-300: #43e4ff;
+  --color-sky-400: #1cc8ea;
 
-  --color-violet-200: #ddd4ff;
-  --color-violet-300: #b9a6ff;
-  --color-violet-400: #9a82ff;
+  --color-violet-100: #e7dcff;
+  --color-violet-200: #d3c4ff;
+  --color-violet-300: #8f5bff;
+  --color-violet-400: #7a45f0;
 
-  --color-gold-200: #fbe6b3;
-  --color-gold-300: #f2cf7a;
-  --color-gold-400: #e8b84c;
+  --color-gold-200: #ffe6a8;
+  --color-gold-300: #ffd166;
+  --color-gold-400: #ffb703;
+
+  /* Warm greys replace Tailwind's cool slate. */
+  --color-slate-100: #f4efe6;
+  --color-slate-200: #e4dfd6;
+  --color-slate-300: #c9c4bc;
+  --color-slate-400: #a9a59f;
+  --color-slate-500: #8a8680;
+  --color-slate-600: #6a6763;
+  --color-slate-700: #494744;
+  --color-slate-800: #33312f;
+  --color-slate-900: #232120;
+}
+
+:root {
+  --bg: #0e0f24;
+  --surface: #171926;
+  --surface-2: #20213a;
+  --line: rgba(255, 255, 255, 0.12);
+  --text: #f4efe6;
+  --muted: #a9a59f;
+  --gold: #ffd166;
+  --foil: linear-gradient(100deg, #ffd166, #ffdf8f 50%, #ffd166);
+  --safe-x: 3.6vw;
+  --safe-y: 4.2vh;
+  --rail: 12.5rem;
 }
 
 @layer base {
   html {
     color-scheme: dark;
-    scroll-padding-top: 96px;
     scrollbar-width: none;
+    /* 10-foot sizing: 24px root at 1920x1080, like ProsperoStore TV. */
+    font-size: clamp(15px, calc(100vw / 80), 27px);
+  }
+
+  @media (max-aspect-ratio: 4/3) {
+    html {
+      font-size: clamp(15px, calc(100vh / 45), 27px);
+    }
   }
 
   body {
     margin: 0;
-    background-color: var(--color-ink-950);
-    color: #eef1f7;
+    background-color: var(--bg);
+    color: var(--text);
     font-family: var(--font-sans);
     -webkit-font-smoothing: antialiased;
-    text-rendering: optimizeLegibility;
     overscroll-behavior: none;
     -webkit-user-select: none;
     user-select: none;
@@ -63,60 +99,432 @@
   }
 
   ::selection {
-    background: rgba(143, 240, 200, 0.25);
+    background: rgba(255, 209, 102, 0.28);
     color: #fff;
   }
 
-  /* Native focus rings are replaced by the controller focus ring below. */
+  /* Controller focus ring is .nav-focused below; keep keyboard focus visible too. */
   :focus {
     outline: none;
   }
 
   :focus-visible {
-    outline: 3px solid #c8fbe8;
+    outline: 3px solid var(--gold);
     outline-offset: 3px;
-  }
-
-  /* 10-foot sizing: 24px root at 1920×1080, 16px on small desktop windows. */
-  html {
-    font-size: clamp(16px, 1.25vw, 26px);
-  }
-
-  @media (max-aspect-ratio: 4/3) {
-    html {
-      font-size: clamp(16px, 2.2vh, 26px);
-    }
   }
 }
 
-/* Controller focus ring — applied by lib/spatialNav.tsx. */
+/* ── App shell ─────────────────────────────────────────────────────────── */
+
+.app-bg {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background:
+    radial-gradient(60vmax 45vmax at 8% -10%, rgba(255, 60, 172, 0.16), transparent 60%),
+    radial-gradient(55vmax 45vmax at 105% 20%, rgba(67, 228, 255, 0.13), transparent 60%),
+    radial-gradient(60vmax 50vmax at 40% 120%, rgba(143, 91, 255, 0.16), transparent 60%),
+    var(--bg);
+}
+
+.main-scroll {
+  min-height: 0;
+  overflow-y: auto;
+  padding: 1rem 1.5rem 3.4rem;
+  margin: -1rem -1.5rem 0;
+}
+
+/* ── Rail ──────────────────────────────────────────────────────────────── */
+
+.rail {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  min-height: 0;
+  overflow-y: auto;
+  padding-bottom: 0.5rem;
+}
+
+.rail-label {
+  margin: 0.9rem 1rem 0.15rem;
+  font: 700 0.66rem/1 var(--font-sans);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.rail-item {
+  position: relative;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.6rem;
+  padding: 0.68rem 1rem;
+  border-radius: 0.9rem;
+  font: 500 1.05rem/1.2 var(--font-display);
+  letter-spacing: -0.01em;
+  color: var(--muted);
+  text-align: left;
+  transition:
+    transform 0.15s ease,
+    background-color 0.15s ease,
+    color 0.15s ease;
+}
+
+.rail-item .count {
+  font: 500 0.8rem/1 var(--font-sans);
+  color: var(--muted);
+}
+
+.rail-item.is-current {
+  color: var(--text);
+}
+
+.rail-item.is-current::before {
+  content: "";
+  position: absolute;
+  left: -0.2rem;
+  top: 22%;
+  bottom: 22%;
+  width: 0.26rem;
+  border-radius: 1rem;
+  background: var(--foil);
+}
+
+.rail-item--action {
+  font: 600 0.9rem/1.2 var(--font-sans);
+  color: var(--text);
+}
+
+.rail-item--action.is-on {
+  color: var(--gold);
+}
+
+.rail-item.nav-focused {
+  background: var(--text);
+  color: var(--bg);
+  transform: scale(1.04);
+  box-shadow: none !important;
+  border-color: transparent !important;
+}
+
+.rail-item.nav-focused .count {
+  color: rgba(14, 15, 36, 0.65);
+}
+
+/* ── Tiles (grid + shelves) ────────────────────────────────────────────── */
+
+.tile {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  min-width: 0;
+  transition: transform 0.16s ease;
+}
+
+.tile-art {
+  position: relative;
+  aspect-ratio: 3 / 4;
+  border-radius: 1.1rem;
+  overflow: hidden;
+  background: var(--surface);
+  box-shadow: 0 0 0 1px var(--line);
+}
+
+.tile-art--square {
+  aspect-ratio: 1;
+}
+
+.tile-name {
+  margin: 0;
+  min-height: 2.4em;
+  font: 700 0.98rem/1.2 var(--font-display);
+  letter-spacing: -0.01em;
+  color: var(--text);
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.tile-meta {
+  margin: 0;
+  font-size: 0.78rem;
+  color: var(--muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.tile.nav-focused {
+  transform: scale(1.06);
+  z-index: 3;
+  border-color: transparent !important;
+  box-shadow: none !important;
+}
+
+.tile.nav-focused .tile-art {
+  box-shadow:
+    0 0 0 0.22rem var(--bg),
+    0 0 0 0.42rem #fff,
+    0 1.2rem 2.6rem rgba(0, 0, 0, 0.55),
+    0 0 2.4rem rgba(255, 209, 102, 0.3);
+}
+
+.tile.nav-focused .tile-art::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--foil);
+  mix-blend-mode: color-dodge;
+  opacity: 0.22;
+  pointer-events: none;
+}
+
+@media (hover: hover) {
+  .tile:hover .tile-art {
+    box-shadow:
+      0 0 0 1px rgba(255, 255, 255, 0.28),
+      0 0.9rem 2rem rgba(0, 0, 0, 0.45);
+  }
+}
+
+/* ── Detail overlay ────────────────────────────────────────────────────── */
+
+.detail-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 30;
+  display: grid;
+  grid-template-columns: 17rem minmax(0, 1fr);
+  grid-template-rows: auto minmax(0, 1fr);
+  column-gap: 2.6rem;
+  row-gap: 0.5rem;
+  padding: calc(var(--safe-y) + 0.8rem) calc(var(--safe-x) + 1rem) calc(var(--safe-y) + 3.2rem);
+  background: rgba(14, 15, 36, 0.975);
+  animation: tv-in 0.18s ease;
+}
+
+.detail-overlay--square {
+  grid-template-columns: 15rem minmax(0, 1fr);
+}
+
+@keyframes tv-in {
+  from {
+    opacity: 0;
+    transform: scale(0.985);
+  }
+}
+
+.detail-bar {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.detail-art {
+  align-self: start;
+  aspect-ratio: 3 / 4;
+  border-radius: 1.4rem;
+  overflow: hidden;
+  background: var(--surface);
+  box-shadow:
+    0 0 0 0.22rem var(--bg),
+    0 0 0 0.4rem rgba(255, 255, 255, 0.85),
+    0 0 3.2rem rgba(255, 60, 172, 0.25);
+}
+
+.detail-art--square {
+  aspect-ratio: 1;
+}
+
+.detail-info {
+  min-height: 0;
+  overflow-y: auto;
+  padding-right: 1rem;
+}
+
+.detail-kicker {
+  margin: 0 0 0.5rem;
+  font: 700 0.72rem/1 var(--font-sans);
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+
+.detail-title {
+  margin: 0;
+  font: 600 2.6rem/1.04 var(--font-display);
+  letter-spacing: -0.03em;
+  color: var(--text);
+}
+
+.detail-desc {
+  margin: 0.9rem 0 0;
+  max-width: 46rem;
+  font-size: 1.02rem;
+  line-height: 1.5;
+  color: #ded9d1;
+}
+
+.detail-section-title {
+  margin: 1.6rem 0 0.6rem;
+  font: 700 1.1rem/1.1 var(--font-display);
+  color: var(--text);
+}
+
+.detail-attrs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin: 1.2rem 0 0;
+  padding: 0;
+}
+
+.detail-attrs > div,
+.detail-attrs > span {
+  padding: 0.5rem 0.85rem;
+  border-radius: 0.75rem;
+  background: var(--surface-2);
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+
+.detail-attrs dt {
+  font: 700 0.6rem/1 var(--font-sans);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.detail-attrs dd {
+  margin: 0.35rem 0 0;
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: var(--text);
+}
+
+@media (max-aspect-ratio: 4/3) {
+  .detail-overlay,
+  .detail-overlay--square {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .detail-art {
+    display: none;
+  }
+}
+
+/* ── Panels, buttons, fields ───────────────────────────────────────────── */
+
+.panel {
+  border-radius: 1rem;
+  background: var(--surface-2);
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  border-radius: 0.8rem;
+  padding: 0.6rem 1rem;
+  font: 600 0.9rem/1.2 var(--font-sans);
+  background: var(--surface-2);
+  box-shadow: inset 0 0 0 1px var(--line);
+  color: var(--text);
+  transition: background-color 0.15s ease;
+}
+
+.btn--primary {
+  background: var(--gold);
+  color: #14121a;
+  box-shadow: none;
+}
+
+/* ── Hints (bottom right, ProsperoStore style) ─────────────────────────── */
+
+.tv-hints {
+  position: fixed;
+  right: calc(var(--safe-x) + 0.6rem);
+  bottom: calc(var(--safe-y) * 0.55);
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  font-size: 0.85rem;
+  color: var(--muted);
+  pointer-events: none;
+}
+
+.tv-hints > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.tv-hints b {
+  font-weight: 400;
+}
+
+.tv-glyph {
+  display: inline-grid;
+  place-items: center;
+  width: 1.45rem;
+  height: 1.45rem;
+  border-radius: 50%;
+  font: 700 0.8rem/1 var(--font-sans);
+  font-style: normal;
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.tv-glyph--cross {
+  color: #7cb6ff;
+}
+.tv-glyph--circle {
+  color: #ff6f7d;
+}
+.tv-glyph--triangle {
+  color: #3fe0b0;
+}
+.tv-glyph--square {
+  color: #f59ad8;
+}
+.tv-glyph--dpad {
+  background: none;
+  border-radius: 0.2rem;
+  box-shadow:
+    inset 0 0 0 0.42rem var(--bg),
+    inset 0 0 0 1rem rgba(255, 255, 255, 0.35);
+  transform: rotate(45deg) scale(0.72);
+}
+
+/* ── Controller focus ring (everything that isn't a tile/rail item) ────── */
+
 .nav-focused {
   position: relative;
   z-index: 10;
   outline: none !important;
-  border-color: rgba(200, 251, 232, 0.55) !important;
+  border-color: transparent !important;
   box-shadow:
-    0 0 0 3px #c8fbe8,
-    0 0 0 8px rgba(94, 224, 172, 0.22),
-    0 24px 60px -16px rgba(0, 0, 0, 0.9) !important;
-  transform: scale(1.04);
-  transition: transform 130ms ease !important;
+    0 0 0 0.16rem var(--bg),
+    0 0 0 0.3rem #fff,
+    0 0 0 0.42rem rgba(255, 209, 102, 0.9),
+    0 0.8rem 1.8rem rgba(0, 0, 0, 0.5) !important;
+  transform: scale(1.03);
+  transition: transform 0.15s ease !important;
 }
 
-input.nav-focused {
+input.nav-focused,
+textarea.nav-focused {
   transform: none;
 }
 
 @layer components {
-  /* Near-opaque instead of backdrop-filter: blur() repaints the whole screen
-     underneath on every scroll frame, which WebKit on the console can't keep up with. */
-  .glass {
-    background: rgba(10, 12, 20, 0.86);
-    border: 1px solid rgba(255, 255, 255, 0.09);
-  }
-
   .text-gradient {
-    background: linear-gradient(100deg, #c8fbe8 0%, #8fc4ff 45%, #b9a6ff 100%);
+    background: var(--foil);
     -webkit-background-clip: text;
     background-clip: text;
     color: transparent;
@@ -131,6 +539,12 @@ input.nav-focused {
   }
 
   .field {
-    @apply w-full rounded-xl border border-white/10 bg-white/[0.04] px-4 py-2.5 text-sm text-slate-100 outline-none transition placeholder:text-slate-500 focus:border-white/25 focus:bg-white/[0.06];
+    @apply w-full rounded-xl bg-white/[0.05] px-4 py-2.5 text-sm text-slate-100 outline-none transition placeholder:text-slate-500;
+    box-shadow: inset 0 0 0 1px var(--line);
+  }
+
+  .field:focus {
+    background: rgba(255, 255, 255, 0.08);
+    box-shadow: inset 0 0 0 1px rgba(255, 209, 102, 0.55);
   }
 }

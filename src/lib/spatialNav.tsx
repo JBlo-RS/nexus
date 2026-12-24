@@ -1,6 +1,5 @@
 import { useEffect, useRef } from 'react'
 import { useLocation, useNavigate } from 'react-router-dom'
-import { Move } from 'lucide-react'
 
 /**
  * Controller-driven navigation for the PS5 web-app shell.
@@ -93,16 +92,30 @@ function appScroller(): HTMLElement | null {
 
 function reveal(el: HTMLElement) {
   el.scrollIntoView({ block: 'nearest', inline: 'nearest' })
-  const scroller = appScroller()
-  if (!scroller || !scroller.contains(el)) return
-  const sr = scroller.getBoundingClientRect()
-  const rect = el.getBoundingClientRect()
-  const topSafe = sr.top + 16
-  const bottomSafe = sr.bottom - 104
-  if (rect.top < topSafe) {
-    scroller.scrollTop += rect.top - topSafe
-  } else if (rect.bottom > bottomSafe) {
-    scroller.scrollTop += rect.bottom - bottomSafe
+  // Add breathing room inside every scroll container the element lives in
+  // (rows, the page, and the detail overlay's info column).
+  let p: HTMLElement | null = el.parentElement
+  while (p) {
+    const style = getComputedStyle(p)
+    const vy = /(auto|scroll)/.test(style.overflowY)
+    const hx = /(auto|scroll)/.test(style.overflowX)
+    if (vy || hx) {
+      const sr = p.getBoundingClientRect()
+      const r = el.getBoundingClientRect()
+      if (vy && p.scrollHeight > p.clientHeight + 2) {
+        const topSafe = sr.top + 26
+        const bottomSafe = sr.bottom - (p.id === 'app-scroll' ? 96 : 76)
+        if (r.top < topSafe) p.scrollTop += r.top - topSafe
+        else if (r.bottom > bottomSafe) p.scrollTop += r.bottom - bottomSafe
+      }
+      if (hx && p.scrollWidth > p.clientWidth + 2) {
+        const leftSafe = sr.left + 28
+        const rightSafe = sr.right - 28
+        if (r.left < leftSafe) p.scrollLeft += r.left - leftSafe
+        else if (r.right > rightSafe) p.scrollLeft += r.right - rightSafe
+      }
+    }
+    p = p.parentElement
   }
 }
 
@@ -337,31 +350,27 @@ export function SpatialNav() {
   }, [])
 
   return (
-    <div
-      data-nav-ignore
-      className="pointer-events-none fixed inset-x-0 bottom-3 z-50 flex justify-center px-4"
-    >
-      <div className="glass flex items-center gap-4 rounded-full px-5 py-2 text-[12px] font-medium text-slate-300 shadow-[0_16px_50px_-12px_rgba(0,0,0,0.9)] sm:gap-5 sm:text-[13px]">
-        <span className="flex items-center gap-1.5">
-          <Move className="size-3.5 text-slate-400" />
-          <span className="hidden sm:inline">Navigate</span>
-        </span>
-        <Hint glyph="✕" color="#8fc4ff" label="Open" />
-        <Hint glyph="○" color="#ff8a9c" label="Back" />
-        <Hint glyph="△" color="#8ff0c8" label="Search" />
-        <Hint glyph="□" color="#b9a6ff" label="Top" />
-      </div>
-    </div>
-  )
-}
-
-function Hint({ glyph, color, label }: { glyph: string; color: string; label: string }) {
-  return (
-    <span className="flex items-center gap-1.5">
-      <span className="text-[14px] leading-none" style={{ color }}>
-        {glyph}
+    <div data-nav-ignore className="tv-hints">
+      <span>
+        <i className="tv-glyph tv-glyph--dpad" />
+        <b>Move</b>
       </span>
-      {label}
-    </span>
+      <span>
+        <i className="tv-glyph tv-glyph--cross">✕</i>
+        <b>Open</b>
+      </span>
+      <span>
+        <i className="tv-glyph tv-glyph--circle">○</i>
+        <b>Back</b>
+      </span>
+      <span>
+        <i className="tv-glyph tv-glyph--triangle">△</i>
+        <b>Search</b>
+      </span>
+      <span>
+        <i className="tv-glyph tv-glyph--square">□</i>
+        <b>Top</b>
+      </span>
+    </div>
   )
 }

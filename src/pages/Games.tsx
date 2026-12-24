@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from 'react'
 import { useSearchParams } from 'react-router-dom'
 import { ArrowDownWideNarrow, Check, Search, SlidersHorizontal, X } from 'lucide-react'
+import { useRailSlot } from '../lib/rail'
 import { useCatalog } from '../lib/catalog'
 import { GameCard } from '../components/GameCard'
 import { Segmented } from '../components/Segmented'
@@ -117,17 +118,52 @@ export function GamesPage() {
 
   const hasFilters = Boolean(q || platform !== 'all' || source !== 'all' || genre || minScore)
 
+  const sortLabel = SORTS.find((s) => s.value === sort)?.label ?? 'Best match'
+  const cycleSort = () => {
+    const idx = SORTS.findIndex((s) => s.value === sort)
+    const next = SORTS[(idx + 1) % SORTS.length]
+    setParam('sort', next.value)
+  }
+
+  const railActions = useRailSlot(
+    <>
+      <p className="rail-label">Sort</p>
+      <button
+        type="button"
+        onClick={cycleSort}
+        aria-label={`Sort by ${sortLabel}. Press to change.`}
+        className="rail-item rail-item--action text-left"
+      >
+        <span className="truncate">{sortLabel}</span>
+        <ArrowDownWideNarrow className="size-[0.9rem] shrink-0 opacity-60" />
+      </button>
+      <button
+        type="button"
+        onClick={() => setParam('source', source === 'direct' ? null : 'direct')}
+        aria-pressed={source === 'direct'}
+        className={cn(
+          'rail-item rail-item--action text-left',
+          source === 'direct' && 'is-on',
+        )}
+      >
+        <span className="truncate">Direct downloads</span>
+        {source === 'direct' && <Check className="size-[0.9rem] shrink-0" />}
+      </button>
+    </>,
+  )
+
   return (
-    <div className="mx-auto max-w-[112rem]">
+    <div>
+      {railActions}
       <header className="flex flex-col gap-5 md:flex-row md:items-end md:justify-between">
         <div>
-          <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-slate-500">
+          <p className="text-[0.66rem] font-semibold uppercase tracking-[0.18em] text-gold-300">
             Catalog
           </p>
-          <h1 className="mt-2 font-display text-3xl font-extrabold tracking-tight text-white sm:text-4xl">
+          <h1 className="mt-1.5 font-display text-[2.5rem] font-semibold leading-none tracking-[-0.02em] text-slate-100">
             Games
           </h1>
-          <p className="mt-2 text-sm text-slate-400">
+          <p className="mt-2 text-[0.85rem] text-slate-400">
             {filtered.length.toLocaleString()} of {meta.counts.games.toLocaleString()} titles ·{' '}
             {meta.counts.ps5.toLocaleString()} PS5 · {meta.counts.ps4.toLocaleString()} PS4
           </p>
@@ -163,7 +199,7 @@ export function GamesPage() {
             filtersOpen ? 'block' : 'hidden',
           )}
         >
-          <div className="space-y-6 rounded-2xl border border-white/[0.06] bg-ink-900/50 p-5 lg:sticky lg:top-24">
+          <div className="panel space-y-6 p-5 lg:sticky lg:top-4">
             <div className="flex items-center justify-between">
               <h2 className="flex items-center gap-2 text-sm font-semibold text-white">
                 <SlidersHorizontal className="size-3.5 text-slate-400" />
@@ -315,16 +351,12 @@ export function GamesPage() {
 
             <button
               type="button"
-              onClick={() => {
-                const idx = SORTS.findIndex((s) => s.value === sort)
-                const next = SORTS[(idx + 1) % SORTS.length]
-                setParam('sort', next.value)
-              }}
-              aria-label={`Sort by ${SORTS.find((s) => s.value === sort)?.label}. Press to change.`}
-              className="ml-auto inline-flex items-center gap-2 rounded-lg border border-white/10 bg-ink-800 px-3 py-1.5 text-xs font-medium text-slate-100 transition hover:border-white/25"
+              onClick={cycleSort}
+              aria-label={`Sort by ${sortLabel}. Press to change.`}
+              className="btn ml-auto px-3 py-1.5 text-[0.78rem] lg:hidden"
             >
               <ArrowDownWideNarrow className="size-3.5" />
-              Sort: {SORTS.find((s) => s.value === sort)?.label}
+              Sort: {sortLabel}
             </button>
           </div>
 
@@ -344,7 +376,7 @@ export function GamesPage() {
             </div>
           ) : (
             <>
-              <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-5 xl:grid-cols-4">
+              <div className="grid grid-cols-3 gap-x-3.5 gap-y-7 sm:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6">
                 {filtered.slice(0, visible).map((game, i) => (
                   <GameCard key={game.id} game={game} autoFocus={i === 0} />
                 ))}

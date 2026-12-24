@@ -1,6 +1,7 @@
 import { useMemo } from 'react'
 import { useSearchParams } from 'react-router-dom'
-import { Package, Search, X } from 'lucide-react'
+import { Check, Package, Search, X } from 'lucide-react'
+import { useRailSlot } from '../lib/rail'
 import { useCatalog } from '../lib/catalog'
 import { HomebrewCard } from '../components/HomebrewCard'
 import { Segmented } from '../components/Segmented'
@@ -58,17 +59,41 @@ export function HomebrewPage() {
       .sort((a, b) => a.name.localeCompare(b.name))
   }, [homebrew, q, category, kind])
 
+  const railActions = useRailSlot(
+    <>
+      <p className="rail-label">Show</p>
+      <div className="flex flex-col gap-[0.15rem]">
+        {KINDS.map((k) => (
+          <button
+            key={k.value}
+            type="button"
+            onClick={() => setParam('kind', k.value)}
+            aria-pressed={kind === k.value}
+            className={cn(
+              'rail-item rail-item--action text-left',
+              kind === k.value && 'is-on',
+            )}
+          >
+            <span className="truncate">{k.label}</span>
+            {kind === k.value && <Check className="size-[0.9rem] shrink-0" />}
+          </button>
+        ))}
+      </div>
+    </>,
+  )
+
   return (
-    <div className="mx-auto max-w-[112rem]">
+    <div>
+      {railActions}
       <header className="flex flex-col gap-5 md:flex-row md:items-end md:justify-between">
         <div>
-          <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-violet-200">
+          <p className="text-[0.66rem] font-semibold uppercase tracking-[0.18em] text-gold-300">
             ProsperoStore
           </p>
-          <h1 className="mt-2 font-display text-3xl font-extrabold tracking-tight text-white sm:text-4xl">
+          <h1 className="mt-1.5 font-display text-[2.5rem] font-semibold leading-none tracking-[-0.02em] text-slate-100">
             Homebrew
           </h1>
-          <p className="mt-2 text-sm text-slate-400">
+          <p className="mt-2 text-[0.85rem] text-slate-400">
             {homebrew.apps.length.toLocaleString()} PS5 apps, games and tools with direct
             downloads.
           </p>
@@ -113,7 +138,7 @@ export function HomebrewPage() {
             />
           ))}
         </div>
-        <div>
+        <div className="lg:hidden">
           <Segmented value={kind} onChange={(v) => setParam('kind', v)} options={KINDS} />
         </div>
       </div>
@@ -135,7 +160,7 @@ export function HomebrewPage() {
           </button>
         </div>
       ) : (
-        <div className="mt-4 grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
+        <div className="mt-5 grid grid-cols-3 gap-x-3.5 gap-y-7 sm:grid-cols-4 lg:grid-cols-6 xl:grid-cols-7">
           {filtered.map((app, i) => (
             <HomebrewCard key={app.id} app={app} autoFocus={i === 0} />
           ))}
@@ -149,7 +174,7 @@ export function HomebrewPage() {
             title="Coming soon"
             description="Homebrew listed upstream as not yet released."
           />
-          <div className="grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
+          <div className="mt-4 grid grid-cols-3 gap-x-3.5 gap-y-7 sm:grid-cols-4 lg:grid-cols-6 xl:grid-cols-7">
             {homebrew.comingSoon.map((app) => (
               <HomebrewCard key={`soon-${app.id}`} app={app} comingSoon />
             ))}

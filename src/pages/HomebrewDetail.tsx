@@ -5,7 +5,6 @@ import {
   Calendar,
   Code2,
   Download,
-  FileArchive,
   Package,
   Scale,
   User,
@@ -29,160 +28,150 @@ export function HomebrewDetailPage() {
   const comingSoon = homebrew.comingSoon.some((a) => a.id === app.id)
 
   return (
-    <div className="mx-auto max-w-6xl px-1 pt-2">
-      <nav className="flex items-center gap-1.5 text-xs text-slate-400">
-        <Link to="/homebrew" className="inline-flex items-center gap-1.5 hover:text-white">
-          <ArrowLeft className="size-3.5" />
+    <div className="detail-overlay detail-overlay--square" role="dialog" aria-label={app.name}>
+      <div className="detail-bar">
+        <Link
+          to="/homebrew"
+          className="inline-flex items-center gap-2 text-[0.85rem] text-slate-400 hover:text-white"
+        >
+          <ArrowLeft className="size-4" />
           Homebrew
         </Link>
-        <span className="text-slate-600">/</span>
-        <span className="truncate text-slate-300">{app.name}</span>
-      </nav>
-
-      <div className="relative mt-6 overflow-hidden rounded-[28px] border border-white/[0.08] bg-ink-900/70 p-6 sm:p-10">
-        <div className="pointer-events-none absolute -right-24 -top-24 size-72 rounded-full bg-[radial-gradient(circle,rgba(185,166,255,0.18),transparent_65%)]" />
-        <div className="relative flex flex-col gap-6 sm:flex-row sm:items-start">
-          <SmartImage
-            src={app.icon}
-            alt={app.name}
-            eager
-            width={200}
-            className="size-24 shrink-0 rounded-2xl border border-white/10 shadow-xl sm:size-28"
-          />
-          <div className="min-w-0 flex-1">
-            <div className="flex flex-wrap items-center gap-2">
-              <KindBadge kind={app.kind} />
-              <span className="rounded-md border border-white/10 bg-white/[0.04] px-2 py-0.5 text-[11px] font-medium text-slate-300">
-                {categoryLabel(app.category)}
-              </span>
-              <SourceChip source="prospero" />
-              {comingSoon && (
-                <span className="rounded-md border border-gold-300/30 bg-gold-300/10 px-2 py-0.5 text-[11px] font-semibold text-gold-200">
-                  Coming soon
-                </span>
-              )}
-            </div>
-            <h1 className="mt-3 font-display text-3xl font-extrabold leading-tight tracking-tight text-white sm:text-4xl">
-              {app.name}
-            </h1>
-            <p className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-slate-400">
-              <span className="inline-flex items-center gap-1.5">
-                <User className="size-3.5" />
-                {app.author}
-              </span>
-              {app.version && (
-                <span className="inline-flex items-center gap-1.5">
-                  <Package className="size-3.5" />
-                  {app.version}
-                </span>
-              )}
-              {app.updated && (
-                <span className="inline-flex items-center gap-1.5">
-                  <Calendar className="size-3.5" />
-                  Updated {formatDate(app.updated)}
-                </span>
-              )}
-            </p>
-            <p className="mt-4 max-w-2xl text-sm leading-relaxed text-slate-300">
-              {app.description}
-            </p>
-            <div className="mt-6 flex flex-wrap items-center gap-2.5">
-              {app.artifactUrl && (
-                <a
-                  href={app.artifactUrl}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-mint-200 via-sky-200 to-violet-200 px-5 py-2.5 text-sm font-semibold text-ink-950 transition hover:brightness-110"
-                >
-                  <Download className="size-4" />
-                  Download {app.format ? app.format.toUpperCase() : ''}
-                </a>
-              )}
-              {app.sourceRepo && (
-                <a
-                  href={app.sourceRepo}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="inline-flex items-center gap-2 rounded-xl border border-white/10 bg-white/[0.05] px-4 py-2.5 text-sm font-medium text-white transition hover:bg-white/[0.1]"
-                >
-                  <Code2 className="size-4" />
-                  Source repository
-                  <ArrowUpRight className="size-3.5 text-slate-400" />
-                </a>
-              )}
-            </div>
-          </div>
-        </div>
+        <Link to="/homebrew" className="btn px-3 py-1.5 text-[0.8rem]">
+          ○ Close
+        </Link>
       </div>
 
-      <div className="mt-6 grid gap-4 md:grid-cols-2">
-        <div className="rounded-2xl border border-white/[0.06] bg-ink-900/50 p-5">
-          <h2 className="font-display text-base font-bold text-white">Details</h2>
-          <dl className="mt-3 divide-y divide-white/[0.06] text-sm">
-            <Fact label="Title ID">
-              <CopyButton value={app.id} label={app.id} className="font-mono" />
-            </Fact>
-            <Fact label="Author" value={app.author} />
-            {app.version && <Fact label="Version" value={app.version} />}
-            <Fact label="Category" value={categoryLabel(app.category)} />
-            {app.format && <Fact label="Format" value={app.format.toUpperCase()} />}
-            {app.license && (
-              <Fact label="License">
-                <span className="inline-flex items-center gap-1.5">
-                  <Scale className="size-3.5 text-slate-500" />
-                  {app.license}
-                </span>
-              </Fact>
-            )}
-            {app.updated && <Fact label="Updated" value={formatDate(app.updated) ?? '—'} />}
-          </dl>
+      <div className="detail-art detail-art--square">
+        <SmartImage
+          src={app.icon}
+          alt={app.name}
+          eager
+          width={400}
+          className="h-full w-full"
+          imgClassName="object-cover"
+        />
+      </div>
+
+      <div className="detail-info">
+        <p className="detail-kicker">
+          {categoryLabel(app.category)} · {app.author}
+        </p>
+        <h1 className="detail-title">{app.name}</h1>
+
+        <div className="mt-4 flex flex-wrap items-center gap-2">
+          <KindBadge kind={app.kind} />
+          <SourceChip source="prospero" />
+          {comingSoon && (
+            <span className="rounded-md border border-gold-300/30 bg-gold-300/10 px-2 py-0.5 text-[0.7rem] font-semibold text-gold-200">
+              Coming soon
+            </span>
+          )}
+          {app.version && (
+            <span className="inline-flex items-center gap-1 rounded-md bg-ink-800 px-2 py-0.5 text-[0.72rem] text-slate-300">
+              <Package className="size-3" />
+              {app.version}
+            </span>
+          )}
+          {app.updated && (
+            <span className="inline-flex items-center gap-1 rounded-md bg-ink-800 px-2 py-0.5 text-[0.72rem] text-slate-300">
+              <Calendar className="size-3" />
+              {formatDate(app.updated)}
+            </span>
+          )}
         </div>
 
-        <div className="rounded-2xl border border-white/[0.06] bg-ink-900/50 p-5">
-          <h2 className="flex items-center gap-2 font-display text-base font-bold text-white">
-            <FileArchive className="size-4 text-slate-400" />
-            Artifact
-          </h2>
-          <div className="mt-3 space-y-4">
-            {app.sha256 ? (
-              <div>
-                <p className="mb-1.5 text-[11px] font-semibold uppercase tracking-[0.14em] text-slate-500">
-                  SHA-256
-                </p>
-                <div className="flex items-start gap-2">
-                  <code className="min-w-0 flex-1 break-all rounded-lg border border-white/[0.06] bg-ink-950/60 px-3 py-2 font-mono text-[11px] leading-relaxed text-slate-300">
-                    {app.sha256}
-                  </code>
-                  <CopyButton value={app.sha256} label="" />
-                </div>
+        <p className="detail-desc">{app.description}</p>
+
+        <div className="mt-6 flex flex-wrap items-center gap-2.5">
+          {app.artifactUrl && (
+            <a
+              href={app.artifactUrl}
+              target="_blank"
+              rel="noreferrer"
+              className="btn btn--primary"
+            >
+              <Download className="size-4" />
+              Download {app.format ? app.format.toUpperCase() : ''}
+            </a>
+          )}
+          {app.sourceRepo && (
+            <a href={app.sourceRepo} target="_blank" rel="noreferrer" className="btn">
+              <Code2 className="size-4" />
+              Source repository
+              <ArrowUpRight className="size-3.5 text-slate-400" />
+            </a>
+          )}
+        </div>
+
+        <section>
+          <h2 className="detail-section-title">Details</h2>
+          <dl className="detail-attrs">
+            <div className="detail-fact">
+              <dt>Title ID</dt>
+              <dd>
+                <CopyButton value={app.id} label={app.id} className="font-mono" />
+              </dd>
+            </div>
+            <div className="detail-fact">
+              <dt>Author</dt>
+              <dd>{app.author}</dd>
+            </div>
+            {app.version && (
+              <div className="detail-fact">
+                <dt>Version</dt>
+                <dd>{app.version}</dd>
               </div>
-            ) : (
-              <p className="text-sm text-slate-500">No checksum published.</p>
             )}
-            <p className="text-xs leading-relaxed text-slate-500">
-              Homebrew metadata and downloads come from the ProsperoStore catalog. Nexus
-              links out and hosts nothing itself.
-            </p>
-          </div>
-        </div>
-      </div>
-    </div>
-  )
-}
+            <div className="detail-fact">
+              <dt>Category</dt>
+              <dd>{categoryLabel(app.category)}</dd>
+            </div>
+            {app.format && (
+              <div className="detail-fact">
+                <dt>Format</dt>
+                <dd>{app.format.toUpperCase()}</dd>
+              </div>
+            )}
+            {app.license && (
+              <div className="detail-fact">
+                <dt>License</dt>
+                <dd>
+                  <span className="inline-flex items-center gap-1.5">
+                    <Scale className="size-3.5 text-slate-500" />
+                    {app.license}
+                  </span>
+                </dd>
+              </div>
+            )}
+            {app.updated && (
+              <div className="detail-fact">
+                <dt>Updated</dt>
+                <dd>{formatDate(app.updated) ?? '—'}</dd>
+              </div>
+            )}
+          </dl>
+        </section>
 
-function Fact({
-  label,
-  value,
-  children,
-}: {
-  label: string
-  value?: string
-  children?: React.ReactNode
-}) {
-  return (
-    <div className="flex items-center justify-between gap-4 py-2.5">
-      <dt className="shrink-0 text-xs text-slate-500">{label}</dt>
-      <dd className="min-w-0 text-right text-[13px] text-slate-200">{children ?? value}</dd>
+        <section>
+          <h2 className="detail-section-title">Artifact &amp; checksum</h2>
+          {app.sha256 ? (
+            <div className="flex items-start gap-2">
+              <code className="min-w-0 flex-1 break-all rounded-lg bg-ink-900 px-3 py-2 font-mono text-[0.72rem] leading-relaxed text-slate-300 shadow-[inset_0_0_0_1px_var(--line)]">
+                {app.sha256}
+              </code>
+              <CopyButton value={app.sha256} label="" />
+            </div>
+          ) : (
+            <p className="text-[0.85rem] text-slate-500">No checksum published.</p>
+          )}
+          <p className="mt-3 flex items-center gap-1.5 text-[0.78rem] text-slate-500">
+            <User className="size-3.5" />
+            Homebrew metadata and downloads come from the ProsperoStore catalog. Nexus links
+            out and hosts nothing itself.
+          </p>
+        </section>
+      </div>
     </div>
   )
 }
