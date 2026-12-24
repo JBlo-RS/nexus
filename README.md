@@ -47,6 +47,18 @@ src/
 .github/workflows/         scheduled catalog refresh + Pages deploy
 ```
 
+## PS5 app tile
+
+`ps5/` contains a small installer payload (built from the [ps5-payload-sdk](https://github.com/ps5-payload-dev/sdk))
+that registers Nexus as a **web-app tile** on the PS5 dashboard (same mechanism as SVT Play / Launchpad):
+
+- `titleId`: `BREW10042`, category `66048` (system web-app launcher)
+- `webAppUri`: `https://jblo-rs.github.io/nexus/`
+- Run `ps5/nexus-install.elf` once through elfldr (port 9021) — the **Nexus** tile appears in the Media tab.
+  After that the tile launches without re-jailbreaking; the site updates every time the workflow deploys.
+
+The GitHub workflow builds `nexus-install.elf` on every push (artifact `nexus-install-elf`).
+
 ## Attribution
 
 - Overdrive by MyLuxy (ps5-react: GPL-3.0-or-later)
