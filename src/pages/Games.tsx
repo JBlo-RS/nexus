@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react'
 import { useSearchParams } from 'react-router-dom'
-import { ArrowDownWideNarrow, Search, SlidersHorizontal, X } from 'lucide-react'
+import { ArrowDownWideNarrow, Check, Search, SlidersHorizontal, X } from 'lucide-react'
 import { useCatalog } from '../lib/catalog'
 import { GameCard } from '../components/GameCard'
 import { Segmented } from '../components/Segmented'
@@ -203,15 +203,29 @@ export function GamesPage() {
                   { value: 'both', label: 'Both' },
                 ]}
               />
-              <label className="mt-3 flex cursor-pointer items-center gap-2 text-xs text-slate-300">
-                <input
-                  type="checkbox"
-                  checked={source === 'direct'}
-                  onChange={(e) => setParam('source', e.target.checked ? 'direct' : null)}
-                  className="size-3.5 accent-mint-300"
-                />
+              <button
+                type="button"
+                onClick={() => setParam('source', source === 'direct' ? null : 'direct')}
+                aria-pressed={source === 'direct'}
+                className={cn(
+                  'mt-3 inline-flex items-center gap-2 rounded-lg border px-2.5 py-1.5 text-xs font-medium transition',
+                  source === 'direct'
+                    ? 'border-mint-300/40 bg-mint-300/15 text-mint-100'
+                    : 'border-white/[0.08] bg-white/[0.03] text-slate-300 hover:border-white/20 hover:text-white',
+                )}
+              >
+                <span
+                  className={cn(
+                    'flex size-3.5 items-center justify-center rounded border',
+                    source === 'direct'
+                      ? 'border-mint-300 bg-mint-300 text-ink-950'
+                      : 'border-white/25',
+                  )}
+                >
+                  {source === 'direct' && <Check className="size-3" />}
+                </span>
                 Only titles with direct downloads
-              </label>
+              </button>
             </FilterBlock>
 
             <FilterBlock label="Metacritic">
@@ -299,20 +313,19 @@ export function GamesPage() {
               )}
             </div>
 
-            <label className="ml-auto flex items-center gap-2 text-xs text-slate-400">
+            <button
+              type="button"
+              onClick={() => {
+                const idx = SORTS.findIndex((s) => s.value === sort)
+                const next = SORTS[(idx + 1) % SORTS.length]
+                setParam('sort', next.value)
+              }}
+              aria-label={`Sort by ${SORTS.find((s) => s.value === sort)?.label}. Press to change.`}
+              className="ml-auto inline-flex items-center gap-2 rounded-lg border border-white/10 bg-ink-800 px-3 py-1.5 text-xs font-medium text-slate-100 transition hover:border-white/25"
+            >
               <ArrowDownWideNarrow className="size-3.5" />
-              <select
-                value={sort}
-                onChange={(e) => setParam('sort', e.target.value)}
-                className="rounded-lg border border-white/10 bg-ink-800 px-2.5 py-1.5 text-xs font-medium text-slate-100 outline-none focus:border-white/25"
-              >
-                {SORTS.map((s) => (
-                  <option key={s.value} value={s.value}>
-                    {s.label}
-                  </option>
-                ))}
-              </select>
-            </label>
+              Sort: {SORTS.find((s) => s.value === sort)?.label}
+            </button>
           </div>
 
           {filtered.length === 0 ? (
@@ -333,7 +346,7 @@ export function GamesPage() {
             <>
               <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 md:grid-cols-4 xl:grid-cols-5">
                 {filtered.slice(0, visible).map((game, i) => (
-                  <GameCard key={game.id} game={game} eager={i < 12} />
+                  <GameCard key={game.id} game={game} eager={i < 12} autoFocus={i === 0} />
                 ))}
               </div>
               {visible < filtered.length && (

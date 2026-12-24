@@ -24,10 +24,19 @@ export function KindBadge({ kind }: { kind: string }) {
   )
 }
 
-export function HomebrewCard({ app, comingSoon }: { app: HomebrewApp; comingSoon?: boolean }) {
+export function HomebrewCard({
+  app,
+  comingSoon,
+  autoFocus,
+}: {
+  app: HomebrewApp
+  comingSoon?: boolean
+  autoFocus?: boolean
+}) {
   return (
     <Link
       to={`/homebrew/${app.id}`}
+      data-autofocus={autoFocus ? '' : undefined}
       className="group flex flex-col rounded-2xl border border-white/[0.06] bg-ink-900/60 p-4 transition duration-300 hover:-translate-y-0.5 hover:border-white/[0.14] hover:bg-ink-800/70"
     >
       <div className="flex items-start gap-3">
@@ -38,7 +47,7 @@ export function HomebrewCard({ app, comingSoon }: { app: HomebrewApp; comingSoon
           imgClassName="object-cover"
         />
         <div className="min-w-0 flex-1">
-          <h3 className="line-clamp-2 font-display text-[15px] font-semibold leading-snug text-white">
+          <h3 className="line-clamp-2 font-display text-base font-semibold leading-snug text-white">
             {app.name}
           </h3>
           <p className="mt-0.5 truncate text-xs text-slate-400">{app.author}</p>

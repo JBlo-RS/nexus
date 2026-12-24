@@ -140,6 +140,7 @@ export function HomePage() {
         <section className="mt-16">
           <Link
             to={`/games/${spotlight.id}`}
+            data-autofocus=""
             className="group relative block overflow-hidden rounded-[28px] border border-white/[0.08] bg-ink-900"
           >
             <div className="absolute inset-0">
@@ -213,7 +214,7 @@ export function HomePage() {
           />
           <Row>
             {picks.recent.map((game) => (
-              <div key={game.id} className="w-[168px] shrink-0 snap-start sm:w-[190px]">
+              <div key={game.id} className="w-[10.5rem] shrink-0 snap-start sm:w-[12rem]">
                 <GameCard game={game} />
               </div>
             ))}
@@ -228,7 +229,7 @@ export function HomePage() {
           />
           <Row>
             {picks.topRated.map((game) => (
-              <div key={game.id} className="w-[168px] shrink-0 snap-start sm:w-[190px]">
+              <div key={game.id} className="w-[10.5rem] shrink-0 snap-start sm:w-[12rem]">
                 <GameCard game={game} />
               </div>
             ))}
@@ -244,7 +245,7 @@ export function HomePage() {
           />
           <Row>
             {picks.direct.map((game) => (
-              <div key={game.id} className="w-[168px] shrink-0 snap-start sm:w-[190px]">
+              <div key={game.id} className="w-[10.5rem] shrink-0 snap-start sm:w-[12rem]">
                 <GameCard game={game} />
               </div>
             ))}
@@ -259,7 +260,7 @@ export function HomePage() {
           />
           <Row>
             {picks.trending.map((game) => (
-              <div key={game.id} className="w-[168px] shrink-0 snap-start sm:w-[190px]">
+              <div key={game.id} className="w-[10.5rem] shrink-0 snap-start sm:w-[12rem]">
                 <GameCard game={game} />
               </div>
             ))}

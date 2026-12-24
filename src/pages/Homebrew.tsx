@@ -136,8 +136,8 @@ export function HomebrewPage() {
         </div>
       ) : (
         <div className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-          {filtered.map((app) => (
-            <HomebrewCard key={app.id} app={app} />
+          {filtered.map((app, i) => (
+            <HomebrewCard key={app.id} app={app} autoFocus={i === 0} />
           ))}
         </div>
       )}

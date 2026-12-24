@@ -32,13 +32,22 @@ export function SourceDots({ game, className }: { game: Game; className?: string
   )
 }
 
-export function GameCard({ game, eager }: { game: Game; eager?: boolean }) {
+export function GameCard({
+  game,
+  eager,
+  autoFocus,
+}: {
+  game: Game
+  eager?: boolean
+  autoFocus?: boolean
+}) {
   const size = gameSizeLabel(game)
   const year = game.year ?? null
 
   return (
     <Link
       to={`/games/${game.id}`}
+      data-autofocus={autoFocus ? '' : undefined}
       className="group relative flex flex-col overflow-hidden rounded-2xl border border-white/[0.06] bg-ink-900/60 transition duration-300 hover:-translate-y-1 hover:border-white/[0.14] hover:bg-ink-800/70 hover:shadow-[0_20px_50px_-20px_rgba(0,0,0,0.8)]"
     >
       <div className="relative aspect-[3/4] overflow-hidden">
@@ -67,7 +76,7 @@ export function GameCard({ game, eager }: { game: Game; eager?: boolean }) {
         )}
         <div className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-2 p-3">
           <div className="min-w-0">
-            <h3 className="line-clamp-2 font-display text-[15px] font-semibold leading-snug text-white">
+            <h3 className="line-clamp-2 font-display text-base font-semibold leading-snug text-white">
               {game.title}
             </h3>
           </div>

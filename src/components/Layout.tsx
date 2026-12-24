@@ -3,6 +3,7 @@ import { Link, NavLink, useLocation } from 'react-router-dom'
 import { Gamepad2, Layers, Package, Search } from 'lucide-react'
 import { cn } from '../lib/utils'
 import { useCatalog } from '../lib/catalog'
+import { SpatialNav } from '../lib/spatialNav'
 
 const NAV = [
   { to: '/', label: 'Discover', end: true },
@@ -62,7 +63,7 @@ export function Layout({ children }: { children: ReactNode }) {
   const { meta } = useCatalog()
 
   return (
-    <div className="relative min-h-screen overflow-x-clip bg-ink-950">
+    <div className="relative min-h-screen overflow-x-clip bg-ink-950 pb-20">
       {/* ambient background */}
       <div className="pointer-events-none fixed inset-0 -z-10">
         <div className="absolute -top-40 left-1/2 h-[520px] w-[900px] -translate-x-1/2 rounded-full bg-[radial-gradient(ellipse_at_center,rgba(90,165,255,0.16),transparent_65%)]" />
@@ -172,6 +173,8 @@ export function Layout({ children }: { children: ReactNode }) {
           </div>
         </div>
       </footer>
+
+      <SpatialNav />
     </div>
   )
 }

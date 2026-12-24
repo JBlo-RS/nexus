@@ -29,7 +29,8 @@
 @layer base {
   html {
     color-scheme: dark;
-    scroll-behavior: smooth;
+    scroll-padding-top: 96px;
+    scrollbar-width: none;
   }
 
   body {
@@ -39,6 +40,26 @@
     font-family: var(--font-sans);
     -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;
+    overscroll-behavior: none;
+    -webkit-user-select: none;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  input,
+  textarea {
+    -webkit-user-select: text;
+    user-select: text;
+  }
+
+  * {
+    scrollbar-width: none;
+  }
+
+  ::-webkit-scrollbar {
+    display: none;
+    width: 0;
+    height: 0;
   }
 
   ::selection {
@@ -46,24 +67,40 @@
     color: #fff;
   }
 
-  * {
-    scrollbar-width: thin;
-    scrollbar-color: rgba(255, 255, 255, 0.14) transparent;
+  /* Native focus rings are replaced by the controller focus ring below. */
+  :focus {
+    outline: none;
   }
 
-  ::-webkit-scrollbar {
-    width: 8px;
-    height: 8px;
+  :focus-visible {
+    outline: 3px solid #c8fbe8;
+    outline-offset: 3px;
   }
 
-  ::-webkit-scrollbar-thumb {
-    background: rgba(255, 255, 255, 0.12);
-    border-radius: 999px;
+  @media (min-width: 1600px) {
+    html {
+      font-size: 17px;
+    }
   }
 
-  ::-webkit-scrollbar-track {
-    background: transparent;
+  @media (min-width: 1900px) {
+    html {
+      font-size: 18px;
+    }
   }
+}
+
+/* Controller focus ring — applied by lib/spatialNav.tsx. */
+.nav-focused {
+  position: relative;
+  z-index: 10;
+  outline: none !important;
+  border-color: rgba(200, 251, 232, 0.55) !important;
+  box-shadow:
+    0 0 0 3px #c8fbe8,
+    0 0 0 8px rgba(94, 224, 172, 0.22),
+    0 24px 60px -16px rgba(0, 0, 0, 0.9) !important;
+  transition: box-shadow 120ms ease, border-color 120ms ease;
 }
 
 @layer components {
